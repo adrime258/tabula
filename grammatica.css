@@ -1,0 +1,96 @@
+/* GRAMMATICA: catálogo de píldoras y pantalla de lectura */
+#gram{position:fixed;inset:0;z-index:3;display:none;overflow:auto;padding:clamp(88px,12.5vh,112px) 16px calc(clamp(18px,4vh,38px) + 96px);background:linear-gradient(var(--bg) 35%,#ffd9b8);font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif}
+.gram #gram{display:block}.gram #pagina{display:none!important}
+#gram>div{width:min(1040px,100%);margin:0 auto;animation:intra .3s both}
+#gram h1{margin:0;font:400 27px/1.1 Marcellus,Optima,serif;text-align:center}
+#gram h1+p{margin:5px 0 0;text-align:center;text-wrap:balance;font:italic 500 16.5px/1.3 Alegreya,Georgia,serif;color:var(--soft)}
+#gr-pro{width:min(300px,100%);margin:10px auto 14px;text-align:center;font-size:13.5px;color:var(--soft)}
+#gr-pro div{height:5px;margin-top:5px;border-radius:3px;background:#ffdcbf;overflow:hidden}
+#gr-pro i{display:block;height:100%;border-radius:3px;background:#5b9a68;transition:width .4s}
+#gr-fil{width:min(640px,100%);margin:0 auto 14px;padding:13px 14px;border-radius:24px}
+#gr-fil .cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-3px 0 5px}
+#gr-fil h2{margin:0;font:400 16px/1.2 Marcellus,Optima,serif}
+#gr-fil .leve,#gr-nada button{min-height:36px;padding:0 6px;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.gema{min-height:38px;padding:4px 13px;border-radius:19px;font-size:14.5px;line-height:1.15;background:linear-gradient(170deg,rgba(255,255,255,.92),rgba(255,255,255,.5));box-shadow:inset 0 1.5px 1px #fff,inset 0 -1px 2px rgba(242,122,26,.18),0 0 0 .75px rgba(190,96,30,.28),0 4px 10px -5px rgba(166,78,18,.35);transition:background .2s,color .2s}
+.gema[aria-pressed=true],.gema[aria-checked=true]{background:linear-gradient(170deg,#ffe3ca,#ffcfa6);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.9),0 0 0 1.5px #c9562a,0 4px 10px -5px rgba(166,78,18,.45)}
+#gr-cats,#gr-est{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+#gr-fil #gr-caps{grid-template-columns:repeat(10,1fr)}
+#gr-cats{margin-top:11px}
+#gr-pie{display:grid;gap:9px;margin-top:9px}
+#gr-bus{position:relative;width:min(340px,100%);margin:0 auto}
+#gr-bus svg{position:absolute;left:12px;top:10px;width:18px;height:18px;color:var(--soft);pointer-events:none}
+#gr-bus input{width:100%;height:38px;padding:0 14px 0 36px;border:0;outline:0;border-radius:19px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px #f0c7a2;font:400 16px/1 "Alegreya Sans",system-ui,sans-serif;color:var(--ink);-webkit-appearance:none;appearance:none}
+#gr-bus input:focus{box-shadow:inset 0 0 0 2px #c44f00}
+#gr-bus input::placeholder{color:#8f6547}
+#gr-hay{margin:0 0 9px;text-align:center;font-size:13.5px;color:var(--soft)}
+#gr-red{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+@media(min-width:760px){#gr-red{grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:16px}}
+.pil{position:relative;display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;border-radius:18px;background:#fffaf5;text-align:left;box-shadow:0 0 0 .75px rgba(190,96,30,.2),0 12px 24px -16px rgba(166,78,18,.55);transition:transform .2s,box-shadow .2s}
+@media(hover:hover){.pil:hover{transform:translateY(-3px);box-shadow:0 0 0 .75px rgba(190,96,30,.3),0 18px 30px -16px rgba(166,78,18,.6)}.pil:hover img{transform:scale(1.04)}}
+.pil .im{display:block;overflow:hidden;aspect-ratio:4/3;background:#f3dcc6}
+.pil img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pil .cap{position:absolute;top:8px;left:8px;padding:2px 9px 3px;border-radius:11px;background:rgba(255,250,244,.93);font:400 12.5px/1.35 Marcellus,Optima,serif;color:#6b3216}
+.pil .cu{display:flex;flex-direction:column;flex:1;padding:9px 11px 10px}
+.pil b{font:400 16.5px/1.18 Marcellus,Optima,serif;text-wrap:balance}
+.pil .de{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:4px 0 8px;font-size:13.5px;line-height:1.28;color:#7b4f34}
+.sta{display:flex;align-items:center;gap:6px;margin-top:auto;font-size:12.5px;color:#8a5a3c}
+.sta svg{width:15px;height:15px;flex:none}
+.si .sta{color:#2a6b3c;font-weight:700}
+.pil.si{background:#f7fbf3}
+#gr-nada{padding:28px 10px;text-align:center;color:var(--soft);font-size:16px}#gr-nada button{font-size:15px}
+/* lectura: fondo blanco y nada que distraiga */
+#lect{position:fixed;inset:0;z-index:8;display:none;overflow:auto;background:#fffefc;font:400 17.5px/1.55 "Alegreya Sans",system-ui,sans-serif;color:#3b2416;user-select:text;-webkit-user-select:text}
+.legens #lect{display:block}.legens #barra,.legens #logo,.legens #modi{display:none}
+#le-nav{position:sticky;top:0;z-index:2;background:#fffefc;border-bottom:1px solid #f3e6d8}
+#le-nav>div{display:flex;align-items:center;gap:12px;width:min(720px,100%);min-height:54px;margin:0 auto;padding:4px 18px;font-size:14px;line-height:1.25;color:#7b5138}
+#le-nav button{display:flex;align-items:center;gap:6px;min-height:44px;margin-left:-8px;padding:0 10px 0 6px;font-size:16px;color:#a53d10}
+#le-nav svg{width:19px;height:19px}#le-nav span:last-child{margin-left:auto;text-align:right}
+#lect article{width:min(720px,100%);margin:0 auto;padding:24px 18px 40px;animation:intra .3s both}
+#lect h1{margin:0;font:400 clamp(27px,4.4vw,34px)/1.12 Marcellus,Optima,serif;text-wrap:balance;outline:0}
+#lect .lead{margin:7px 0 0;font:italic 500 19px/1.35 Alegreya,Georgia,serif;color:#7b5138;text-wrap:pretty}
+#lect figure{margin:18px 0 22px}
+#lect figure img{display:block;width:auto;height:auto;max-width:100%;max-height:min(340px,44vh);margin:0 auto;border-radius:10px}
+#lect figcaption{margin:8px auto 0;max-width:38em;text-align:center;font-size:14px;line-height:1.35;color:#7b5138;text-wrap:balance}
+#lect h2{margin:28px 0 8px;font:400 22px/1.2 Marcellus,Optima,serif;color:#8c3412;text-wrap:balance}
+#lect p{margin:0 0 11px;max-width:66ch;text-wrap:pretty}
+#lect ul{margin:0 0 12px;padding-left:20px}#lect li{margin:4px 0}#lect li::marker{color:#d07a45}
+#lect [lang=la]{font-family:Alegreya,Georgia,serif;font-weight:500;color:#4a2a17}
+#lect u{text-decoration:none;font-weight:700;color:#d42a10}
+#lect .abc{margin:6px 0 14px;font-size:20px;letter-spacing:.14em;line-height:1.6;text-align:center;max-width:none}
+.ejs{margin:4px 0 14px;padding:3px 16px;border-radius:14px;background:#fdf3e8}
+#lect .ej{max-width:none;margin:10px 0}
+.ej span{display:block}.ej [lang=la]{font-size:19.5px;line-height:1.35}.ej span+span{font-size:16px;line-height:1.4;color:#6b4a36}
+.tabla{margin:6px 0 16px;overflow-x:auto}
+#lect table{width:100%;border-collapse:collapse;font-size:16.5px;line-height:1.35}
+#lect th{padding:6px 10px 6px 0;text-align:left;vertical-align:bottom;font:700 14px/1.25 "Alegreya Sans",system-ui,sans-serif;color:#7b5138;border-bottom:1.5px solid #e9b68c}
+#lect td{padding:7px 10px 7px 0;vertical-align:top;border-bottom:1px solid #f3e6d8}
+#lect tr:last-child td{border-bottom:0}#lect td i{font-style:normal;font-size:17.5px}
+#lect aside{margin:14px 0 16px;padding:11px 16px 12px;border-radius:14px;background:#fff3d9}
+#lect aside>b{display:block;margin-bottom:2px;font:400 16px/1.25 Marcellus,Optima,serif;color:#7a4b00}
+#lect aside p{margin:0;font-size:16.5px;line-height:1.45}
+#lect .truco{background:#eaf5ea}#lect .truco>b{color:#22602f}
+#lect .ojo{background:#ffe9e2}#lect .ojo>b{color:#a02f12}
+#lect .sabias,#lect .amplia{background:#e9f1f6}#lect .sabias>b,#lect .amplia>b{color:#235470}
+#le-res{margin:28px 0 0;padding:16px 20px 12px;border-radius:16px;box-shadow:inset 0 0 0 1.5px #efbf98}
+#le-res h2{margin:0 0 4px!important;font-size:19px!important}
+#le-est{margin:26px 0 0;text-align:center}
+#le-est p{margin:0 auto 8px;font-size:16px;color:#6b4a36}
+#le-est div{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:26px;background:#f8ebde}
+#le-est button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border-radius:22px;font-size:16px;color:#7b5138;transition:background .2s,color .2s}
+#le-est svg{width:17px;height:17px}
+#le-est [aria-checked=true]{background:#fff;color:#3b2416;box-shadow:0 2px 6px rgba(120,60,20,.2)}
+#le-est .ok[aria-checked=true]{background:#3f8450;color:#fff}
+#le-pie{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 0}
+#le-pie button{min-height:58px;padding:8px 14px;border-radius:16px;background:#fdf3e8;text-align:left;font:400 16px/1.2 Marcellus,Optima,serif;color:#3b2416;transition:background .15s}
+#le-pie button:hover{background:#fbe7d3}#le-pie button:last-child{text-align:right;grid-column:2}
+#le-pie small{display:block;margin-bottom:2px;font:400 13.5px/1.2 "Alegreya Sans",system-ui,sans-serif;color:#7b5138}
+#le-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0!important;list-style:none}
+#le-rel li{margin:0}
+#le-rel button{display:block;width:100%;text-align:left;font:400 15px/1.2 Marcellus,Optima,serif;color:#3b2416}
+#le-rel img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-bottom:6px;border-radius:12px}
+#le-fon{margin-top:26px;padding-top:9px;border-top:1px solid #f3e6d8;font-size:11.5px;line-height:1.4;color:#7b5138}
+#le-fon p{margin:0 0 1px;max-width:none;overflow-wrap:anywhere}#le-fon a{color:#8c3412}
+@media(max-width:430px){#gr-fil{padding:12px 11px}#gr-fil #gr-caps{gap:4px}#gr-caps button{height:42px;font-size:13px}.gema{padding:4px 9.5px;font-size:13.5px}#gr-cats,#gr-est{gap:5px}#lect{font-size:17px}#lect table{font-size:15.5px}#lect td i{font-size:16.5px}#lect td,#lect th{padding-right:8px}#le-est button{padding:0 14px}}
+@media(max-width:350px){#gr-fil #gr-caps{gap:3px}#gr-caps button{height:40px;font-size:11.5px;border-radius:6px}#gr-red{gap:9px}.gema{padding:4px 9px;font-size:13.5px}.pil b{font-size:15.500px}}
+.gram.baja #logo,.gram.baja #modi{opacity:0;visibility:hidden}
+@media(max-height:700px){#gram{padding-top:84px}}

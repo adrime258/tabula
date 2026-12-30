@@ -30,9 +30,9 @@ function size() {
   ground = min(ground, h / 2 + H * .57); // en pantallas altas (iPad) queda centrado
   if (W < 760 && h > 520) H = min(H, (ground - 210) / 1.09); // en el móvil deja sitio al logotipo y a la frase
   H = Math.round(H);
-  dpr = min(2, devicePixelRatio || 1);
-  cv.width = H * 1.36 * dpr; cv.height = H * 1.2 * dpr;
-  cv.style.width = H * 1.36 + 'px'; cv.style.height = H * 1.2 + 'px';
+  dpr = min(3, devicePixelRatio || 1); // el iPhone tiene tres píxeles por punto
+  cv.width = Math.round(H * 1.36 * dpr); cv.height = Math.round(H * 1.2 * dpr);
+  cv.style.width = cv.width / dpr + 'px'; cv.style.height = cv.height / dpr + 'px';
   hit.style.width = H * .36 + 'px'; hit.style.height = H + 'px';
   $('#solum').style.top = ground - H * .07 + 'px';
   if (!out) x = clampX(was ? W / 2 + (x - W / 2) * W / was : W / 2); // al girar la tableta sigue en su sitio
@@ -203,7 +203,8 @@ function frame(now) {
   cx.fillStyle = 'rgba(176,84,20,.16)'; cx.beginPath(); cx.ellipse(run ? -10 : 0, -4, run ? 130 : 112, run ? 11 : 14, 0, 0, 7); cx.fill();
   if (!moving && !calm) cx.scale(1, 1 + sin(t / 620) * .003); // respira: toda la figura a la vez, sin deformarla
   paint();
-  cv.style.transform = `translate3d(${x - H * .68}px,${ground - H * 1.14}px,0)`;
+  const px = v => Math.round(v * dpr) / dpr; // siempre sobre píxeles enteros, para que no se emborrone
+  cv.style.transform = `translate3d(${px(x - H * .68)}px,${px(ground - H * 1.14)}px,0)`;
   hit.style.transform = `translate3d(${x - H * .18}px,${ground - H}px,0)`;
   if (talk) {
     const w = box.offsetWidth, by = ground - H * 1.09 - 6 - box.offsetHeight;
@@ -214,9 +215,9 @@ function frame(now) {
 }
 
 // ---------- arranque ----------
-const get = async n => { const r = await fetch(`r/${n}.webp`); if (r.ok) blob[n] = await r.blob(); };
+const get = async n => { const r = await fetch(`r/${man.sheets[n].a || n}.webp`); if (r.ok) blob[n] = await r.blob(); };
 (async () => {
-  man = await (await fetch('r/manifest.json')).json(); S = man.height; size(); x = W / 2; stand();
+  man = await (await fetch('r/figurae.json')).json(); S = man.height; size(); x = W / 2; stand();
   await Promise.all([get('idle'), get('wave')]); await ready('idle');
   new ResizeObserver(size).observe(stage);
   requestAnimationFrame(v => { last = v; frame(v); stage.classList.add('on'); });

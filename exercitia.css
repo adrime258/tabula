@@ -57,8 +57,8 @@
 /* resultados */
 #scaena{position:relative;padding-top:clamp(150px,25vh,200px)}
 #ex-marco{position:absolute;inset:0 0 auto;height:clamp(150px,25vh,200px);overflow:hidden}
-:is(#ex-rom,.vo-rom){position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%);animation:asoma .7s .1s cubic-bezier(.2,1.1,.4,1) both}
-@keyframes asoma{from{transform:translate(-50%,100%)}}
+:is(#ex-rom,.vo-rom){position:absolute;inset:auto 0 0;margin:0 auto;height:100%;visibility:hidden}:is(#ex-rom,.vo-rom).ya{visibility:visible;animation:asoma .7s .1s cubic-bezier(.2,1.1,.4,1) both}
+@keyframes asoma{from{transform:translateY(100%)}}
 #dicit{position:relative;text-align:center;padding:16px 20px 18px;border-radius:24px;background:linear-gradient(rgba(255,251,246,.9),rgba(255,255,255,.96) 55%);-webkit-backdrop-filter:blur(9px) saturate(1.4);backdrop-filter:blur(9px) saturate(1.4);box-shadow:inset 0 1.5px 1px #fff,0 0 0 .5px rgba(190,96,30,.22),0 16px 34px -16px rgba(166,78,18,.5)}
 #dicit b{display:block;font:400 34px/1 Marcellus,Optima,serif}#dicit b small{font-size:17px;color:var(--soft)}
 #dicit p{margin:8px auto 0;max-width:30em;font-size:16px;text-wrap:balance}

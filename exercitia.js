@@ -102,11 +102,11 @@ const JUICIO = [
   [3, 'scratch', 4, ['¡Vaya! Esta vez no ha salido como esperábamos. ¡No te rindas! Roma no se construyó en un día.', 'Hmm… Aquí hay cosas que repasar. Mira las correcciones y vuelve a intentarlo.']],
   [0, 'scare', 3, ['¡Ay, que no puedo ni mirar! Tranquilidad: lee las correcciones y lo intentamos otra vez.', '¡Eheu! Ha sido una batalla difícil, pero la guerra no está perdida. ¡A repasar!']],
 ];
-let MAN; const manif = () => MAN ||= fetch('r/manifest.json').then(r => r.json());
+let MAN; const manif = () => MAN ||= fetch('r/figurae.json').then(r => r.json());
 async function retrato(cv, s, f) { // dibujo original, de cabeza a cintura
-  const m = (await manif()).sheets[s], im = new Image(); im.src = `r/${s}.webp`; await im.decode();
+  const m = (await manif()).sheets[s], im = new Image(); im.src = `r/${m.a || s}.webp`; await im.decode();
   const [sx, sy, w, h] = m.f[f], alto = Math.min(h, 300 / m.k); cv.width = w; cv.height = alto;
-  cv.getContext('2d').drawImage(im, sx, sy, w, alto, 0, 0, w, alto);
+  cv.getContext('2d').drawImage(im, sx, sy, w, alto, 0, 0, w, alto); cv.classList.add('ya'); // hasta aquí está oculto: así entra ya centrado
 }
 function resultado() {
   body.classList.remove('agens');
